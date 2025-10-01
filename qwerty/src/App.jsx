@@ -1,25 +1,26 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Home from "./Home";
-import About from "./About";
-import Profile from "./Profile";
-import NotFound from "./NotFound";
-import Navbar from "./Navbar";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import MusicHomework from "./MusicHomework";
+
+function Home() {
+  return <h2>Главная страница</h2>;
+}
 
 function App() {
   return (
     <Router>
-      <Navbar />
+      <nav>
+        <Link to="/">Главная</Link> | <Link to="/music">Music</Link>
+      </nav>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="/music" element={<MusicHomework />} />
       </Routes>
     </Router>
   );
 }
 
 export default App;
+
 
 
  
